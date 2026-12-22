@@ -1,5 +1,7 @@
 # Interface graphique de test du modèle
 
+Démo en ligne : <https://ids-cicids2017-demo.onrender.com>
+
 Dossier indépendant : il ne modifie aucun script des étapes 1 à 6.
 
 ## Lancement

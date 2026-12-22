@@ -4,6 +4,15 @@ Projet universitaire : détecter et classer des attaques réseau à partir de fl
 CIC-IDS2017, puis dire honnêtement ce que le modèle vaut et comment le
 déployer. Le détail pédagogique est dans `docs/ARCHITECTURE.md`.
 
+## Démo en ligne
+
+Interface de test du modèle déployée gratuitement sur Render :
+
+👉 <https://ids-cicids2017-demo.onrender.com>
+
+> Le service gratuit se met en veille après ~15 min sans trafic : la première
+> visite peut prendre 30 à 60 secondes.
+
 ## Données
 
 Les 8 CSV officiels sont attendus dans `data/raw/MachineLearningCVE/` (ou

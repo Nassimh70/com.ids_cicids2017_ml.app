@@ -1,0 +1,15 @@
+Init_Win_bytes_backward
+Subflow Fwd Bytes
+Bwd Packet Length Mean
+Average Packet Size
+Bwd Packet Length Min
+Packet Length Variance
+Packet Length Mean
+Packet Length Std
+min_seg_size_forward
+Init_Win_bytes_forward
+Fwd Packet Length Mean
+Total Length of Fwd Packets
+Fwd IAT Max
+Subflow Bwd Bytes
+Flow Bytes/s

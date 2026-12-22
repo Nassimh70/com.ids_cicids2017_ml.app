@@ -1,7 +1,10 @@
 data/raw/
-data/processed/
+data/processed/*
+!data/processed/selected_features.txt
 docs/
-models/
+models/*
+!models/final_model.joblib
+!models/label_encoder.joblib
 report/
 reports/
 app_gui2/

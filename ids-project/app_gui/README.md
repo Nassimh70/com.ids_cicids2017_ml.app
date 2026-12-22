@@ -43,3 +43,24 @@ app_gui/
 ```
 
 Le style est organisé en neuf sections commentées dans `static/style.css`.
+
+## Hébergement gratuit (Render)
+
+Le dépôt contient `render.yaml` à la racine : il suffit de créer un
+**Blueprint** sur [Render](https://render.com) en connectant ce dépôt GitHub.
+
+Sinon, créer manuellement un **Web Service** gratuit avec :
+
+- **Root Directory** : vide (la racine du dépôt)
+- **Build Command** : `pip install -r app_gui/requirements.txt`
+- **Start Command** : `python app_gui/server.py`
+- **Instance Type** : Free
+- **Variable d'environnement** : `PYTHON_VERSION=3.14.3`
+
+Le serveur écoute sur `0.0.0.0` et utilise la variable `PORT` fournie par la
+plateforme. Les trois fichiers nécessaires à l'inférence sont versionnés :
+`models/final_model.joblib`, `models/label_encoder.joblib` et
+`data/processed/selected_features.txt`.
+
+Note : sur le plan gratuit, le service se met en veille après ~15 min sans
+trafic ; la première requête suivante peut prendre 30 à 60 secondes.

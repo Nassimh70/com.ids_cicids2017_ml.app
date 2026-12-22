@@ -1,6 +1,7 @@
 """Serveur local minimal pour tester le modèle IDS dans une interface web."""
 
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -125,8 +126,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    serveur = ThreadingHTTPServer(("127.0.0.1", 8000), Handler)
-    print("Interface IDS : http://127.0.0.1:8000")
+    # En local : http://127.0.0.1:8000
+    # En ligne (Render, Hugging Face Spaces...) : le port est fourni par la plateforme.
+    port = int(os.environ.get("PORT", "8000"))
+    serveur = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    print(f"Interface IDS : http://127.0.0.1:{port}")
     print("Modèle chargé :", len(FEATURES), "variables et",
           len(encodeur.classes_), "familles")
     try:

@@ -15,14 +15,7 @@ from config import (RANDOM_STATE, SAMPLE_FRACTION, RARE_MAX, SAMPLE_FILE,
 
 def charger_csv():
     dossier = RAW_DIR / "MachineLearningCVE"
-    if not dossier.exists():
-        dossier = RAW_DIR
-
     fichiers = sorted(dossier.glob("*.csv"))
-    if not fichiers:
-        print("Place les 8 CSV dans data/raw ou data/raw/MachineLearningCVE.")
-        raise SystemExit(1)
-
     frames = []
     for fichier in fichiers:
         tmp = pd.read_csv(fichier, low_memory=False)
@@ -197,5 +190,3 @@ paires = paires[paires["correlation"].abs() > 0.95]
 paires = paires.reindex(paires["correlation"].abs().sort_values(ascending=False).index)
 sauvegarder_table(paires, "correlations_fortes.csv")
 print("Paires de variables corrélées à plus de 0,95 :", len(paires))
-
-print("\nFin de l'étape 1. Figures et tableaux écrits dans reports/.")

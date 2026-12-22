@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 # pour que les accents s'affichent correctement sur une console Windows
-sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 RANDOM_STATE = 42
 

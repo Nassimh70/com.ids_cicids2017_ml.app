@@ -3,8 +3,8 @@ services:
     name: ids-cicids2017-demo
     runtime: python
     plan: free
-    buildCommand: pip install -r app_gui/requirements.txt
-    startCommand: python app_gui/server.py
+    buildCommand: pip install -r ids-project/app_gui/requirements.txt
+    startCommand: python ids-project/app_gui/server.py
     envVars:
       - key: PYTHON_VERSION
         value: "3.14.3"

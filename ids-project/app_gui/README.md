@@ -52,8 +52,8 @@ Le dépôt contient `render.yaml` à la racine : il suffit de créer un
 Sinon, créer manuellement un **Web Service** gratuit avec :
 
 - **Root Directory** : vide (la racine du dépôt)
-- **Build Command** : `pip install -r app_gui/requirements.txt`
-- **Start Command** : `python app_gui/server.py`
+- **Build Command** : `pip install -r ids-project/app_gui/requirements.txt`
+- **Start Command** : `python ids-project/app_gui/server.py`
 - **Instance Type** : Free
 - **Variable d'environnement** : `PYTHON_VERSION=3.14.3`
 

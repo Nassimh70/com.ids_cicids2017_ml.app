@@ -1,6 +1,10 @@
 data/raw/
 data/processed/
-models/*.joblib
+docs/
+models/
+report/
+reports/
+app_gui2/
 __pycache__/
 *.pyc
 .venv/

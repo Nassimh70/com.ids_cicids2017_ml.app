@@ -113,7 +113,6 @@ h1, h2, h3, p { margin: 0; }
 .intro {
   margin-bottom: 22px;
   padding: 14px 18px;
-  border-left: 3px solid var(--accent);
   border-radius: var(--rayon-petit);
   background: var(--carte);
   color: var(--muet);
@@ -275,10 +274,36 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .vide__icone {
-  font-size: 2.4rem;
-  color: var(--accent);
-  opacity: 0.7;
-  margin-bottom: 10px;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  animation: rotation-spinner 1s linear infinite;
+}
+
+.vide__icone::before,
+.vide__icone::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.vide__icone::before {
+  inset: 0;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+}
+
+.vide__icone::after {
+  inset: 9px;
+  border: 3px solid rgba(34, 211, 238, 0.18);
+  border-bottom-color: var(--accent-2);
+  border-left-color: var(--accent-2);
+}
+
+@keyframes rotation-spinner {
+  to { transform: rotate(360deg); }
 }
 
 .vide p { color: var(--texte); font-weight: 600; }

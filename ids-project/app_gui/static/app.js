@@ -175,7 +175,7 @@ document.getElementById("effacer").addEventListener("click", () => {
   });
   resultat.innerHTML = `
     <div class="vide">
-      <div class="vide__icone">◎</div>
+      <div class="vide__icone" aria-hidden="true"></div>
       <p>En attente d'un flux…</p>
       <span>Lancez une analyse pour voir la prédiction.</span>
     </div>`;

@@ -2,6 +2,8 @@ data/raw/
 data/processed/*
 !data/processed/selected_features.txt
 !data/processed/sample_stratified_5pct.csv
+!data/processed/test.csv
+!data/processed/train.csv
 
 docs/
 models/*

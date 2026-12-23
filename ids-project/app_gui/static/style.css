@@ -440,6 +440,21 @@ h1, h2, h3, p { margin: 0; }
 .mode:hover { color: var(--texte); }
 .mode:not(.mode--actif):hover { background: rgba(255, 255, 255, 0.06); }
 
+.panneau {
+  animation: panneau-entree 0.35s ease both;
+}
+
+@keyframes panneau-entree {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .mode--actif {
   color: #04121f;
   background: linear-gradient(

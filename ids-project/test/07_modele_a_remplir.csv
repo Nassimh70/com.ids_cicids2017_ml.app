@@ -1,0 +1,3 @@
+Init_Win_bytes_backward,Subflow Fwd Bytes,Bwd Packet Length Mean,Average Packet Size,Bwd Packet Length Min,Packet Length Variance,Packet Length Mean,Packet Length Std,min_seg_size_forward,Init_Win_bytes_forward,Fwd Packet Length Mean,Total Length of Fwd Packets,Fwd IAT Max,Subflow Bwd Bytes,Flow Bytes/s
+-1,74,93.0,74.25,93,940.8,59.4,30.67246322,32,-1,37.0,74,1,186,4213.187276
+235,374,1932.5,997.4166667,0,2939964.564,920.6923077,1714.632487,32,251,62.33333333,374,101000000,11595,118.4875258

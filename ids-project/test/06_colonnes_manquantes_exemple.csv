@@ -1,0 +1,6 @@
+Init_Win_bytes_backward,Subflow Fwd Bytes,Bwd Packet Length Mean,Average Packet Size,Bwd Packet Length Min,Packet Length Variance,Packet Length Mean,min_seg_size_forward,Init_Win_bytes_forward,Fwd Packet Length Mean,Total Length of Fwd Packets,Subflow Bwd Bytes,Family
+235,406,1932.5,857.2142857,0,3521637.495,800.0666667,32,251,50.75,406,11595,DoS
+227,113,12.53333333,12.54166667,0,165.29,12.04,32,29200,12.55555556,113,188,BruteForce
+229,26,2321.4,1454.125,0,11200000.0,1292.555556,20,8192,8.666666667,26,11607,DDoS
+256,6,6.0,9.0,6,0.0,6.0,20,237,6.0,6,6,Bot
+235,337,1656.428571,918.3076923,0,2777963.297,852.7142857,20,0,56.16666667,337,11595,DoS

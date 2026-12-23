@@ -13,8 +13,10 @@ Interface de test du modèle déployée gratuitement sur Render :
 L'interface accepte la saisie manuelle d'un flux, l'import d'un fichier CSV
 ou d'une feuille Google Sheets publique.
 
-> Le service gratuit se met en veille après ~15 min sans trafic : la première
-> visite peut prendre 30 à 60 secondes.
+Des jeux de test prêts à l'emploi (CSV + feuille de calcul Excel) sont fournis
+dans `test/` : voir [`test/README.md`](test/README.md).
+
+
 
 ## Données
 

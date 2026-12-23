@@ -556,6 +556,19 @@ h1, h2, h3, p { margin: 0; }
 
 .carte--lot { margin-top: var(--espace); }
 
+.lot-chargement {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.lot-chargement p { color: var(--texte); font-weight: 600; }
+.lot-chargement span { color: var(--muet); font-size: 0.83rem; }
+
 .lot-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

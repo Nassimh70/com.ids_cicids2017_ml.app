@@ -23,6 +23,10 @@ const listeColonnes = document.getElementById("liste-colonnes");
 
 const carteLot = document.getElementById("carte-lot");
 const lotSource = document.getElementById("lot-source");
+const lotChargement = document.getElementById("lot-chargement");
+const lotChargementTitre = document.getElementById("lot-chargement-titre");
+const lotChargementDetail = document.getElementById("lot-chargement-detail");
+const lotContenu = document.getElementById("lot-contenu");
 const lotStats = document.getElementById("lot-stats");
 const lotDistribution = document.getElementById("lot-distribution");
 const lotAvertissements = document.getElementById("lot-avertissements");
@@ -268,8 +272,22 @@ boutonTelechargerModele.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+function afficherChargementLot(source, detail) {
+  carteLot.hidden = false;
+  lotChargement.hidden = false;
+  lotContenu.hidden = true;
+  boutonFermerLot.hidden = true;
+  lotSource.textContent = source;
+  lotChargementTitre.textContent = "Analyse en cours…";
+  lotChargementDetail.textContent = detail || "Patientez quelques instants.";
+  carteLot.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function afficherResultatsLot(data) {
   carteLot.hidden = false;
+  lotChargement.hidden = true;
+  lotContenu.hidden = false;
+  boutonFermerLot.hidden = false;
   lotSource.textContent = `${data.source} · ${data.total} flux analysé(s)`;
 
   const tauxAttaques = data.total
@@ -382,12 +400,11 @@ boutonFermerLot.addEventListener("click", () => {
   carteLot.hidden = true;
 });
 
-async function lancerAnalyseLot(payload, bouton) {
+async function lancerAnalyseLot(payload, bouton, source, detail) {
   masquerMessageImport();
-  const libelleInitial = bouton.textContent;
   boutonAnalyserCsv.disabled = true;
   boutonAnalyserSheets.disabled = true;
-  bouton.textContent = "Analyse en cours…";
+  afficherChargementLot(source, detail);
 
   try {
     const reponse = await fetch("api/predict-batch", {
@@ -403,16 +420,19 @@ async function lancerAnalyseLot(payload, bouton) {
       throw new Error("Réponse invalide du serveur (HTTP " + reponse.status + ").");
     }
     if (!reponse.ok) {
+      carteLot.hidden = true;
+      lotChargement.hidden = true;
       afficherMessageImport(data.erreur || "Erreur lors de l'analyse par lot.");
       return;
     }
     afficherResultatsLot(data);
   } catch (erreur) {
+    carteLot.hidden = true;
+    lotChargement.hidden = true;
     afficherMessageImport("Serveur inaccessible : " + erreur.message);
   } finally {
     boutonAnalyserCsv.disabled = false;
     boutonAnalyserSheets.disabled = false;
-    bouton.textContent = libelleInitial;
   }
 }
 
@@ -436,7 +456,12 @@ boutonAnalyserCsv.addEventListener("click", async () => {
     afficherMessageImport("Impossible de lire le fichier : " + erreur.message);
     return;
   }
-  lancerAnalyseLot({ csv: texte, source: fichierCsv.name }, boutonAnalyserCsv);
+  lancerAnalyseLot(
+    { csv: texte, source: fichierCsv.name },
+    boutonAnalyserCsv,
+    `Fichier ${fichierCsv.name}`,
+    "Lecture et analyse du fichier CSV en cours…"
+  );
 });
 
 boutonAnalyserSheets.addEventListener("click", () => {
@@ -445,7 +470,12 @@ boutonAnalyserSheets.addEventListener("click", () => {
     afficherMessageImport("Collez le lien d'une feuille Google Sheets.");
     return;
   }
-  lancerAnalyseLot({ google_sheet_url: url }, boutonAnalyserSheets);
+  lancerAnalyseLot(
+    { google_sheet_url: url },
+    boutonAnalyserSheets,
+    "Feuille Google Sheets",
+    "Récupération et analyse de la feuille en cours…"
+  );
 });
 
 lienSheets.addEventListener("keydown", (evenement) => {

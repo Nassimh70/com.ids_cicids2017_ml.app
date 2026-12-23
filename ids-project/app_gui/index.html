@@ -153,26 +153,34 @@
         </button>
       </div>
 
-      <div class="lot-stats" id="lot-stats"></div>
-      <div class="lot-distribution" id="lot-distribution"></div>
-      <div class="lot-avertissements" id="lot-avertissements" hidden></div>
-
-      <div class="lot-tableau-wrap">
-        <table class="lot-tableau">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Famille prédite</th>
-              <th>Statut</th>
-              <th>Confiance</th>
-            </tr>
-          </thead>
-          <tbody id="lot-corps"></tbody>
-        </table>
+      <div class="lot-chargement" id="lot-chargement" hidden>
+        <div class="vide__icone" aria-hidden="true"></div>
+        <p id="lot-chargement-titre">Analyse en cours…</p>
+        <span id="lot-chargement-detail">Patientez quelques instants.</span>
       </div>
-      <p class="import-note">
-        Cliquez sur une ligne pour afficher le détail des probabilités par famille.
-      </p>
+
+      <div id="lot-contenu" hidden>
+        <div class="lot-stats" id="lot-stats"></div>
+        <div class="lot-distribution" id="lot-distribution"></div>
+        <div class="lot-avertissements" id="lot-avertissements" hidden></div>
+
+        <div class="lot-tableau-wrap">
+          <table class="lot-tableau">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Famille prédite</th>
+                <th>Statut</th>
+                <th>Confiance</th>
+              </tr>
+            </thead>
+            <tbody id="lot-corps"></tbody>
+          </table>
+        </div>
+        <p class="import-note">
+          Cliquez sur une ligne pour afficher le détail des probabilités par famille.
+        </p>
+      </div>
     </section>
 
     <footer class="pied">

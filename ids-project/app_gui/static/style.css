@@ -76,6 +76,23 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 16px;
   background: #0a1730;
   box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+  animation: logo-on-off 2.4s ease-in-out infinite;
+}
+
+@keyframes logo-on-off {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: #071124;
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.08);
+    filter: brightness(0.72);
+  }
+  50% {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: #0e2547;
+    box-shadow: 0 8px 28px rgba(56, 189, 248, 0.45),
+                0 0 22px rgba(34, 211, 238, 0.3);
+    filter: brightness(1.18);
+  }
 }
 
 .header__logo img {

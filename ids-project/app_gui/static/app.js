@@ -8,6 +8,8 @@ const version = document.getElementById("version");
 const boutonDefaut = document.getElementById("defaut");
 
 const onglets = document.querySelectorAll(".mode");
+const modesConteneur = document.querySelector(".modes");
+const indicateurMode = document.getElementById("indicateur-mode");
 const panneauManuel = document.getElementById("panneau-manuel");
 const panneauImport = document.getElementById("panneau-import");
 
@@ -188,6 +190,15 @@ document.getElementById("effacer").addEventListener("click", () => {
 /* ---------------------------------------------------------
    Onglets saisie manuelle / import
    --------------------------------------------------------- */
+function positionnerIndicateurMode() {
+  const actif = document.querySelector(".mode--actif");
+  if (!actif || !indicateurMode) return;
+  indicateurMode.style.width = `${actif.offsetWidth}px`;
+  indicateurMode.style.height = `${actif.offsetHeight}px`;
+  indicateurMode.style.transform =
+    `translate(${actif.offsetLeft}px, ${actif.offsetTop}px)`;
+}
+
 function basculerMode(mode) {
   onglets.forEach((onglet) => {
     const actif = onglet.dataset.mode === mode;
@@ -197,11 +208,16 @@ function basculerMode(mode) {
   panneauManuel.hidden = mode !== "manuel";
   panneauImport.hidden = mode !== "import";
   boutonDefaut.hidden = mode !== "manuel";
+  positionnerIndicateurMode();
 }
 
 onglets.forEach((onglet) => {
   onglet.addEventListener("click", () => basculerMode(onglet.dataset.mode));
 });
+
+positionnerIndicateurMode();
+requestAnimationFrame(() => modesConteneur.classList.add("modes--pret"));
+window.addEventListener("resize", positionnerIndicateurMode);
 
 /* ---------------------------------------------------------
    Import CSV / Google Sheets

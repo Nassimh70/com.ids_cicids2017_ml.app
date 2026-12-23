@@ -412,6 +412,7 @@ h1, h2, h3, p { margin: 0; }
    8. Import CSV / Google Sheets et analyse par lot
    ========================================================= */
 .modes {
+  position: relative;
   display: flex;
   gap: 6px;
   margin-bottom: 18px;
@@ -421,42 +422,13 @@ h1, h2, h3, p { margin: 0; }
   background: rgba(5, 12, 24, 0.35);
 }
 
-.mode {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  padding: 9px 12px;
-  border: 1px solid transparent;
+.modes__indicateur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   border-radius: 9px;
-  background: transparent;
-  color: var(--muet);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-
-.mode:hover { color: var(--texte); }
-.mode:not(.mode--actif):hover { background: rgba(255, 255, 255, 0.06); }
-
-.panneau {
-  animation: panneau-entree 0.35s ease both;
-}
-
-@keyframes panneau-entree {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.mode--actif {
-  color: #04121f;
   background: linear-gradient(
     120deg,
     var(--accent),
@@ -466,42 +438,44 @@ h1, h2, h3, p { margin: 0; }
   );
   background-size: 300% 300%;
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-  animation:
-    mode-couleur 3.5s ease-in-out infinite,
-    mode-pop 0.32s ease;
+  animation: mode-couleur 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.mode--actif::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -60%;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-  transform: skewX(-20deg);
-  animation: mode-reflet 2.8s ease-in-out infinite;
-  pointer-events: none;
+.modes--pret .modes__indicateur {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mode {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muet);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.mode:hover { color: var(--texte); }
+.mode:not(.mode--actif):hover { background: rgba(255, 255, 255, 0.06); }
+
+.mode--actif {
+  color: #04121f;
 }
 
 @keyframes mode-couleur {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
-}
-
-@keyframes mode-reflet {
-  0% { left: -60%; }
-  55%, 100% { left: 120%; }
-}
-
-@keyframes mode-pop {
-  0% { transform: scale(0.95); opacity: 0.65; }
-  100% { transform: scale(1); opacity: 1; }
 }
 
 .import-bloc { display: grid; gap: 10px; }

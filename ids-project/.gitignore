@@ -12,6 +12,12 @@ models/*
 report/
 reports/
 app_gui2/
+01_exploration.py
+02_pretraitement.py
+03_selection.py
+04_modeles.py
+05_evaluation.py
+06_analyse.py
 __pycache__/
 *.pyc
 .venv/

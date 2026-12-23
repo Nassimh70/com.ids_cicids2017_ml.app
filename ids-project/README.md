@@ -1,7 +1,7 @@
 # IDS multi-classes sur CIC-IDS2017
 
 Projet universitaire module AASR (Apprentissage automatique sécurité des réseaux) : détecter et classer des attaques réseau à partir de flux CIC-IDS2017, puis dire honnêtement ce que le modèle vaut et comment le
-déployer. Le détail pédagogique est dans `docs/rapport.pdf`
+déployer. Le détail pédagogique est dans `docs/Rapport de projet AASRort.pdf`
 
 ## Démo en ligne
 

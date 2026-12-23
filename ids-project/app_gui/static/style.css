@@ -422,7 +422,9 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .mode {
+  position: relative;
   flex: 1;
+  overflow: hidden;
   padding: 9px 12px;
   border: 1px solid transparent;
   border-radius: 9px;
@@ -432,14 +434,59 @@ h1, h2, h3, p { margin: 0; }
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: color 0.12s, background 0.12s;
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .mode:hover { color: var(--texte); }
+.mode:not(.mode--actif):hover { background: rgba(255, 255, 255, 0.06); }
 
 .mode--actif {
   color: #04121f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(
+    120deg,
+    var(--accent),
+    var(--accent-2),
+    #7dd3fc,
+    var(--accent)
+  );
+  background-size: 300% 300%;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  animation:
+    mode-couleur 3.5s ease-in-out infinite,
+    mode-pop 0.32s ease;
+}
+
+.mode--actif::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: mode-reflet 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mode-couleur {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes mode-reflet {
+  0% { left: -60%; }
+  55%, 100% { left: 120%; }
+}
+
+@keyframes mode-pop {
+  0% { transform: scale(0.95); opacity: 0.65; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 .import-bloc { display: grid; gap: 10px; }

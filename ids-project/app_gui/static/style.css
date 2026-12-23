@@ -89,27 +89,6 @@ h1, h2, h3, p { margin: 0; }
 .header__titre h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
 .header__titre p { color: var(--muet); font-size: 0.92rem; }
 
-.header__etat {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--carte);
-  color: var(--muet);
-  font-size: 0.85rem;
-}
-
-.point {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--sain);
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15);
-}
-
 .intro {
   margin-bottom: 22px;
   padding: 14px 18px;
@@ -718,7 +697,6 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 620px) {
   .app { width: calc(100% - 24px); padding-top: 20px; }
   .header { flex-wrap: wrap; }
-  .header__etat { margin-left: 0; }
   .groupe__grille { grid-template-columns: 1fr; }
   .probabilites__ligne { grid-template-columns: 90px 1fr 44px; }
   .modes { flex-direction: column; }

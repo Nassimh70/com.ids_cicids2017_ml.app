@@ -198,4 +198,3 @@ pd.DataFrame({
 }).to_csv(TABLES_DIR / "selection_finale.csv", index=False)
 
 print("\nChoix final :", len(colonnes_finales), "variables (F1 =", f1_final, ")")
-print("Liste sauvegardée dans data/processed/selected_features.txt")

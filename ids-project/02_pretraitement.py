@@ -130,4 +130,3 @@ ax.tick_params(axis="x", rotation=15)
 fig.savefig(FIGURES_DIR / "comparaison_equilibrage.png", dpi=120, bbox_inches="tight")
 plt.close(fig)
 
-print("\nLe jeu de test n'a pas été utilisé ici. Fin de l'étape 2.")

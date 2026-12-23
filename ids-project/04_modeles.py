@@ -211,4 +211,3 @@ pd.DataFrame({
 }).to_csv(TABLES_DIR / "meilleur_modele.csv", index=False)
 
 print("\nModèle final sauvegardé :", nom_final, "-> models/final_model.joblib")
-print("Le test n'a toujours pas été utilisé.")

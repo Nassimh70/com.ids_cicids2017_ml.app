@@ -210,4 +210,3 @@ le suivi humain avant toute automatisation.
 with open(DOCS_DIR / "RAPPORT_FINAL.md", "w", encoding="utf-8") as fichier:
     fichier.write(texte)
 
-print("Rapport écrit dans docs/RAPPORT_FINAL.md")

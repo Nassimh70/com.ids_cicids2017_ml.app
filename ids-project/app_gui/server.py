@@ -300,6 +300,8 @@ class Handler(BaseHTTPRequestHandler):
             self._fichier("static/style.css", "text/css; charset=utf-8")
         elif self.path in ("/app.js", "/static/app.js"):
             self._fichier("static/app.js", "application/javascript; charset=utf-8")
+        elif self.path in ("/logo.jpeg", "/static/logo.jpeg"):
+            self._fichier("static/logo.jpeg", "image/jpeg")
         elif self.path == "/api/features":
             self._json(description_features())
         elif self.path == "/health":

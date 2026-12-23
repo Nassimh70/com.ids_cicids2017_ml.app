@@ -66,16 +66,24 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .header__logo {
-  width: 52px;
-  height: 52px;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: #04121f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  background: #0a1730;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+}
+
+.header__logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.3);
 }
 
 .header__titre h1 { font-size: 1.5rem; letter-spacing: -0.02em; }

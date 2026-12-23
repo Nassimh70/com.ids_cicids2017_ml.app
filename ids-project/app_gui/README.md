@@ -57,6 +57,7 @@ app_gui/
 ├── server.py          # serveur local, standard Python uniquement
 ├── index.html         # structure de la page
 ├── static/
+│   ├── logo.jpeg      # logo de l'interface (en-tête et favicon)
 │   ├── style.css      # thème, layout, formulaires, résultats, responsive
 │   └── app.js         # formulaire dynamique et appels API
 └── README.md

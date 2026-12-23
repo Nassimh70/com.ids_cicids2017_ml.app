@@ -172,8 +172,6 @@ for cas, donnees in [("avec Destination Port", X), ("sans Destination Port", X_s
 pd.DataFrame(controle).to_csv(TABLES_DIR / "controle_port.csv", index=False)
 
 # 5. choix final : 15 variables choisies par la forêt, sans le port
-# 70 variables donnent 0,8689 mais 15 suffisent à garder 0,8398 (-0,029)
-# avec un temps d'inférence bien plus faible et moins de biais de service.
 X_final_impute = SimpleImputer(strategy="median").fit_transform(X_sans_port)
 foret_finale = modele()
 foret_finale.fit(X_final_impute, y)

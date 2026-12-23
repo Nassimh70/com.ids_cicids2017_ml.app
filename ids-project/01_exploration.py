@@ -19,7 +19,7 @@ def charger_csv():
     frames = []
     for fichier in fichiers:
         tmp = pd.read_csv(fichier, low_memory=False)
-        tmp.columns = [col.strip() for col in tmp.columns]  # les colonnes ont un espace devant
+        tmp.columns = [col.strip() for col in tmp.columns]
         tmp["source_file"] = fichier.name
         tmp["jour"] = fichier.name.split("-")[0]
         frames.append(tmp)
@@ -45,9 +45,7 @@ def sauvegarder_figure(fig, nom):
     plt.close(fig)
 
 
-# ---------------------------------------------------------------------------
 # 1. Chargement et nettoyage des libellés
-# ---------------------------------------------------------------------------
 df = charger_csv()
 print("\nBrut :", len(df), "lignes et", df.shape[1], "colonnes")
 
@@ -64,18 +62,14 @@ print("Libellés non reconnus :", inconnus)
 print("\nFamilles dans le jeu complet :")
 print(df["Family"].value_counts().to_string())
 
-# ---------------------------------------------------------------------------
 # 2. Échantillon stratifié
-# ---------------------------------------------------------------------------
 df = echantillonner(df)
 df.to_csv(PROCESSED_DIR / SAMPLE_FILE, index=False)
 print("\nÉchantillon :", len(df), "lignes")
 print("Mémoire (Mo) :", round(df.memory_usage(deep=True).sum() / 1e6, 1))
 print("Types :", df.dtypes.value_counts().to_dict())
 
-# ---------------------------------------------------------------------------
 # 3. Distribution des classes
-# ---------------------------------------------------------------------------
 ordre = [famille for famille in FAMILY_ORDER if famille in df["Family"].unique()]
 familles = df["Family"].value_counts().reindex(ordre)
 distribution = pd.DataFrame({"famille": familles.index,
@@ -93,9 +87,7 @@ ax.set_ylabel("Nombre de flux")
 ax.tick_params(axis="x", rotation=35)
 sauvegarder_figure(fig, "distribution_classes.png")
 
-# ---------------------------------------------------------------------------
 # 4. Valeurs manquantes, infinies, colonnes constantes et doublons
-# ---------------------------------------------------------------------------
 manquants = df.isna().sum()
 manquants = manquants[manquants > 0].sort_values(ascending=False)
 table_manquants = pd.DataFrame({"colonne": manquants.index,
@@ -143,9 +135,7 @@ if len(table_manquants) > 0:
     ax.tick_params(axis="x", rotation=35)
     sauvegarder_figure(fig, "valeurs_manquantes.png")
 
-# ---------------------------------------------------------------------------
 # 5. Distributions par classe et corrélations
-# ---------------------------------------------------------------------------
 # 1 000 lignes par famille suffisent pour des boxplots lisibles
 plot_df = df.groupby("Family", group_keys=False).head(1000)
 

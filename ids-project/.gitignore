@@ -1,6 +1,8 @@
 data/raw/
 data/processed/*
 !data/processed/selected_features.txt
+!data/processed/sample_stratified_5pct.csv
+
 docs/
 models/*
 !models/final_model.joblib

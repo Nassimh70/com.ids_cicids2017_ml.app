@@ -24,6 +24,20 @@ Puis ouvrir <http://127.0.0.1:8000> dans un navigateur.
 Aucun réentraînement n'est fait. Les valeurs par défaut affichées dans le
 formulaire viennent des médianes apprises par l'imputer du pipeline.
 
+## Fonctionnalités
+
+- **Saisie manuelle** : un flux à la fois via le formulaire des 15 variables.
+- **Import CSV** : un fichier (séparateur virgule, point-virgule ou
+  tabulation) où chaque ligne est un flux et chaque colonne une des 15
+  variables. Un bouton permet de télécharger un modèle CSV prêt à remplir.
+- **Import Google Sheets** : coller le lien d'une feuille publique
+  (« Tout le monde disposant du lien » en lecteur, ou publiée sur le Web).
+- **Résultats par lot** : compteurs attaques / trafic normal, répartition par
+  famille, tableau des prédictions avec détail des probabilités au clic.
+- Les valeurs manquantes ou non numériques d'un CSV sont remplacées par les
+  médianes apprises par l'imputer du pipeline. Limites de la démo :
+  2000 lignes et 5 Mo par analyse.
+
 ## Fonctionnement
 
 1. `GET /api/features` renvoie les 15 variables, leur groupe et leur signification.
@@ -31,6 +45,10 @@ formulaire viennent des médianes apprises par l'imputer du pipeline.
 3. `POST /api/predict` envoie les 15 valeurs ; le serveur construit un
    DataFrame dans le bon ordre, appelle `predict_proba` et renvoie la famille,
    la confiance et toutes les probabilités.
+4. `POST /api/predict-batch` accepte soit `{ "csv": "...", "source": "nom.csv" }`,
+   soit `{ "google_sheet_url": "https://docs.google.com/spreadsheets/d/..." }`.
+   Le serveur valide les colonnes, télécharge la feuille si besoin, lance
+   `predict_proba` sur tout le lot et renvoie le résumé et les prédictions.
 
 ## Fichiers
 
@@ -44,7 +62,7 @@ app_gui/
 └── README.md
 ```
 
-Le style est organisé en neuf sections commentées dans `static/style.css`.
+Le style est organisé en dix sections commentées dans `static/style.css`.
 
 ## Hébergement gratuit (Render)
 

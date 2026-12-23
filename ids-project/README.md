@@ -10,6 +10,9 @@ Interface de test du modèle déployée gratuitement sur Render :
 
 👉 <https://ids-cicids2017-demo.onrender.com>
 
+L'interface accepte la saisie manuelle d'un flux, l'import d'un fichier CSV
+ou d'une feuille Google Sheets publique.
+
 > Le service gratuit se met en veille après ~15 min sans trafic : la première
 > visite peut prendre 30 à 60 secondes.
 

@@ -21,8 +21,9 @@
 
     <section class="intro">
       <p>
-        Saisissez les statistiques d'un flux réseau. L'interface envoie les
-        <strong>15 valeurs</strong> au modèle entraîné et affiche la famille
+        Saisissez les statistiques d'un flux ou importez un fichier CSV /
+        une feuille Google Sheets. L'interface envoie les
+        <strong>15 variables</strong> au modèle entraîné et affiche la famille
         prédite avec ses probabilités.
       </p>
     </section>
@@ -39,13 +40,84 @@
           </button>
         </div>
 
-        <form id="formulaire">
-          <div id="champs"></div>
-          <div class="actions">
-            <button type="submit" class="bouton bouton--primaire">Analyser le flux</button>
-            <button type="button" class="bouton bouton--fantome" id="effacer">Effacer</button>
+        <div class="modes" role="tablist" aria-label="Mode d'analyse">
+          <button type="button" class="mode mode--actif" id="onglet-manuel"
+                  data-mode="manuel" role="tab" aria-selected="true">
+            Saisie manuelle
+          </button>
+          <button type="button" class="mode" id="onglet-import"
+                  data-mode="import" role="tab" aria-selected="false">
+            Fichier CSV / Google Sheets
+          </button>
+        </div>
+
+        <div class="panneau" id="panneau-manuel">
+          <form id="formulaire">
+            <div id="champs"></div>
+            <div class="actions">
+              <button type="submit" class="bouton bouton--primaire">Analyser le flux</button>
+              <button type="button" class="bouton bouton--fantome" id="effacer">Effacer</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panneau" id="panneau-import" hidden>
+          <div class="import-bloc">
+            <h3 class="import-titre">Fichier CSV</h3>
+            <p class="import-aide">
+              Une ligne = un flux. Le fichier doit contenir les 15 variables
+              (noms de colonnes attendus ci-dessous), avec séparateur
+              virgule, point-virgule ou tabulation.
+            </p>
+            <label class="depot" id="depot-csv" for="fichier-csv">
+              <input type="file" id="fichier-csv" accept=".csv,text/csv">
+              <span class="depot__titre">Choisir un fichier CSV</span>
+              <span class="depot__detail" id="nom-fichier">ou glisser-déposer le fichier ici</span>
+            </label>
+            <div class="actions">
+              <button type="button" class="bouton bouton--primaire" id="analyser-csv">
+                Analyser le fichier CSV
+              </button>
+              <button type="button" class="bouton bouton--secondaire" id="telecharger-modele">
+                Télécharger un modèle CSV
+              </button>
+            </div>
           </div>
-        </form>
+
+          <div class="import-separateur">ou</div>
+
+          <div class="import-bloc">
+            <h3 class="import-titre">Feuille Google Sheets</h3>
+            <p class="import-aide">
+              Collez le lien de la feuille, partagée en lecture
+              (« Tout le monde disposant du lien ») ou publiée sur le Web.
+            </p>
+            <label class="champ">
+              <span>Lien Google Sheets</span>
+              <input type="url" id="lien-sheets"
+                     placeholder="https://docs.google.com/spreadsheets/d/..."
+                     autocomplete="off">
+            </label>
+            <div class="actions">
+              <button type="button" class="bouton bouton--primaire" id="analyser-sheets">
+                Analyser la feuille
+              </button>
+            </div>
+          </div>
+
+          <p class="import-note">
+            Limites de la démo : 2000 lignes et 5 Mo par analyse. Les valeurs
+            manquantes ou non numériques sont remplacées par les médianes
+            apprises par le modèle.
+          </p>
+
+          <div id="import-message" class="import-message" hidden></div>
+
+          <details class="colonnes-attendues">
+            <summary>Voir les 15 colonnes attendues</summary>
+            <div id="liste-colonnes" class="colonnes"></div>
+          </details>
+        </div>
       </section>
 
       <aside class="carte carte--resultat">
@@ -65,6 +137,39 @@
         </div>
       </aside>
     </div>
+
+    <section class="carte carte--lot" id="carte-lot" hidden>
+      <div class="carte__tete">
+        <div>
+          <h2>Résultats de l'analyse par lot</h2>
+          <p id="lot-source"></p>
+        </div>
+        <button type="button" class="bouton bouton--fantome" id="fermer-lot">
+          Fermer
+        </button>
+      </div>
+
+      <div class="lot-stats" id="lot-stats"></div>
+      <div class="lot-distribution" id="lot-distribution"></div>
+      <div class="lot-avertissements" id="lot-avertissements" hidden></div>
+
+      <div class="lot-tableau-wrap">
+        <table class="lot-tableau">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Famille prédite</th>
+              <th>Statut</th>
+              <th>Confiance</th>
+            </tr>
+          </thead>
+          <tbody id="lot-corps"></tbody>
+        </table>
+      </div>
+      <p class="import-note">
+        Cliquez sur une ligne pour afficher le détail des probabilités par famille.
+      </p>
+    </section>
 
     <footer class="pied">
       <span>Interface de démonstration — aucun réentraînement, aucun fichier du projet modifié.</span>

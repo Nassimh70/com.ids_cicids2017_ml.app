@@ -1,8 +1,7 @@
 # IDS multi-classes sur CIC-IDS2017
 
-Projet universitaire : détecter et classer des attaques réseau à partir de flux
-CIC-IDS2017, puis dire honnêtement ce que le modèle vaut et comment le
-déployer. Le détail pédagogique est dans 
+Projet universitaire module AASR (Apprentissage automatique sécurité des réseaux) : détecter et classer des attaques réseau à partir de flux CIC-IDS2017, puis dire honnêtement ce que le modèle vaut et comment le
+déployer. Le détail pédagogique est dans `docs/rapport.pdf`
 
 ## Démo en ligne
 
@@ -35,9 +34,12 @@ ids-project/
 ├── 02_pretraitement.py ...   # une étape par script
 ├── data/raw/                 # CSV officiels (non versionnés)
 ├── data/processed/           # échantillon et jeux train/test
-├── docs/ARCHITECTURE.md
+├── docs/
+├── notebooks/                # notebooks Jupyter des étapes 1 à 6
 ├── reports/figures/, reports/tables/
 ├── models/
+├── app_gui/                  # interface de test du modèle
+├── test/                     # jeux de test CSV et feuille de calcul
 └── requirements.txt
 ```
 
